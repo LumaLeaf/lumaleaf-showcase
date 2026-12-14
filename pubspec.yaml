@@ -1,0 +1,29 @@
+name: lumaleaf_showcase
+description: LumaLeaf composition showcase and design gallery
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.11.0
+  flutter: ">=3.41.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  lumaleaf_design:
+    git:
+      url: https://github.com/LumaLeaf/lumaleaf-design.git
+      ref: main
+  lumaleaf_shell:
+    git:
+      url: https://github.com/LumaLeaf/lumaleaf-ui.git
+      ref: main
+      path: packages/shell
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

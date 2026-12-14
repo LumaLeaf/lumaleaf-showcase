@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # 截图需要 Windows 系统字体；CI 只验证结构与渲染路径，像素基线在本地
+    # 用 tools/link.ps1 + flutter test test/shots_test.dart 生成。
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: lumaleaf-showcase
+      - uses: actions/checkout@v5
+        with:
+          repository: LumaLeaf/lumaleaf-design
+          path: lumaleaf-design
+      - uses: actions/checkout@v5
+        with:
+          repository: LumaLeaf/lumaleaf-ui
+          path: lumaleaf-ui
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.8'
+          channel: stable
+          cache: true
+      - name: Link siblings
+        working-directory: lumaleaf-showcase
+        shell: bash
+        run: |
+          cat > pubspec_overrides.yaml <<EOF
+          dependency_overrides:
+            lumaleaf_design:
+              path: ../lumaleaf-design
+            lumaleaf_shell:
+              path: ../lumaleaf-ui/packages/shell
+          EOF
+      - name: Pub get
+        working-directory: lumaleaf-showcase
+        run: flutter pub get
+      - name: Analyze
+        working-directory: lumaleaf-showcase
+        run: flutter analyze --no-fatal-infos
+      - name: Tests
+        working-directory: lumaleaf-showcase
+        run: flutter test

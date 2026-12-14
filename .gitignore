@@ -1,0 +1,19 @@
+.dart_tool/
+.packages
+build/
+*.iml
+.idea/
+pubspec.lock
+*.log
+
+# 本地叠加：由 tools/link.ps1 生成，指向兄弟仓库
+pubspec_overrides.yaml
+
+# 截图产物在 docs/design/shots/
+apps/
+
+.agent/
+AGENTS.md
+.flutter-plugins-dependencies
+__pycache__/
+*.bundle
